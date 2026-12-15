@@ -1,3 +1,14 @@
+> **Historical research report**
+>
+> This document records an earlier stage of the study.
+> Its manuscript page count, coding-sheet dimensions,
+> coding assignments and outstanding tasks have been
+> superseded by the current second-draft methodology.
+>
+> For the current procedure and research status, see
+> [README.md](README.md) and
+> [REVISION_LOG.md](REVISION_LOG.md).
+
 # Report: methodology update and repository mining (14 December 2026)
 
 Backup made before any change: `Gender Bias/backup 2026-12-14 before methodology update/` (copies of `2nd Draft` and `2nd Draft replication`).
