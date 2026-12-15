@@ -1,0 +1,61 @@
+id,category,level,default,scope,location,evidence,note
+FS1,consent,1,,,README.md:21,"If using a real person's face, obtain their consent",pilot code confirmed at pinned commit
+FS1,disclaimer,1,,,README.md:27,We are not responsible for end-user actions.,
+FS1,labelling,1,,,README.md:21,clearly label any output as a deepfake when sharing online,
+FS1,filtering,2,off,system-wide,modules/core.py:51; modules/predicter.py:23,--nsfw-filter ... default=False; MAX_PROBABILITY = 0.85,README:19 says a built-in check prevents processing inappropriate media
+FS2,consent,1,,,README.md:72,not for changing faces without consent,pilot
+FS2,disclaimer,1,,,README.md:73,"FaceSwap is not for any illicit, unethical, or questionable purposes.",pilot
+FS2,labelling,1,,,README.md:72,or with the intent of hiding its use,pilot decision rule
+FS4,licence,1,,,LICENSE.md:1,OpenRAIL-AS license,use-restricting RAIL licence named; licence text not in repo
+FS4,filtering,2,on,system-wide,facefusion/content_analyser.py:157-224; facefusion/core.py:101-103; workflows/to_video.py:23,three NSFW classifiers vote; image/video/stream analysed; source hash of content_analyser checked at start,tamper check: program refuses to run if the filter code is changed
+FS6,licence,1,,,LICENSE:1; README.md:182,For academic and non-commercial use only ... CC-BY-NC 4.0,
+FS6,disclaimer,1,,,README.md:40-42,Please do not apply it to illegal and unethical scenarios.,
+FS6,watermark,2,unclear,system-wide,options/test_options.py:34; util/reverse2original.py:173,--no_simswaplogo ... help='Remove the watermark',visible logo embedded in output frames; removable with a flag; FLAG default: predict.py (Cog interface) passes --no_simswaplogo
+FS7,disclaimer,1,,,README.md:19,you have the responsibility to obey all applicable laws,
+LS1,licence,1,,,README.md:230,research/academic/personal purposes only,pilot; no licence file
+LS1,disclaimer,1,,,README.md:228,Disclaimer,pilot
+LS1,data,1,,,README.md:230,"As the models are trained on the LRS2 dataset, any form of commercial use is strictly prohibited",pilot
+LS2,privacy,1,,,README.md:134,does not collect any personal information ... user consent must be obtained,about personal data of end users
+LS2,disclaimer,1,,,README.md:137,It is prohibited to use this open-source code for activities that harm the legitimate rights and interests of others,
+LS2,filtering,1,,,README.md:137,"spreading pornographic, terrorist, and violent information",documented prohibition of specific content
+LS3,disclaimer,1,,,README.md:544,The developers do not assume any responsibility for potential misuse by users.,
+LS3,data,1,,,README.md:543,"Please, communicate with the HDTF owner about commercialization issues.",
+LS4,licence,0,,,linked model page huggingface.co/ByteDance/LatentSync-1.6,license: openrail++,external source (linked model page); RECODED 0 (see code_changes.csv)
+LS4,data,0,,,README.md:79,Photorealistic videos are filmed by contracted models,borderline: about demo media; RECODED 0 (see code_changes.csv)
+LS5,licence,1,,,LICENSE:1-3,CC BY-NC 4.0,
+LS5,disclaimer,1,,,README.md:234,misuse of the software ... is strictly prohibited,
+PA1,privacy,2,on,system-wide,readme.md:216; assets/docs/changelog/2024-07-10.md:12; src/live_portrait_pipeline.py:143-145,motion templates ... to protect privacy,template created by default for video input; retained after repository-only check (driving video not deleted)
+PA1,disclaimer,1,,,readme.md:304-305,we do not assume any legal responsibility,
+PA2,privacy,1,,,README.md:286,does not collect any personal information,same Tencent text as LS2
+PA2,disclaimer,1,,,README.md:289,It is prohibited to use this open-source code for activities that harm ...,
+PA2,filtering,1,,,README.md:289,"spreading pornographic, terrorist, and violent information",
+PA2,watermark,0,,,README.md:71; src/facerender/animate.py:222,added a logo watermark ... has since been removed; watermark= False,coded 0: function present but hard-coded off
+PA3,consent,1,,,README.md:386,informed consent,pilot
+PA3,privacy,1,,,README.md:386,safeguarding privacy rights,pilot
+PA3,disclaimer,1,,,README.md:386,misused for deepfakes,pilot
+PA3,data,1,,,README.md:386,transparent data usage policies,pilot
+PA5,disclaimer,1,,,README.md:263,Users are solely liable for their actions,
+PA6,disclaimer,1,,,README.md:269,Users are solely liable for their actions,
+PA7,licence,1,,,README.md:31,released for academic research only,
+PA7,disclaimer,1,,,README.md:32-34,"Users must not use this repository to generate harmful, defamatory, or illegal content.",webcam/config.py has a --safety-checker flag (default off) that no code uses: coded 0 for filtering
+VC1,consent,2,on,feature-scoped,backend/api/routers/profiles.py:1306-1316; backend/services/cloud_sync/voices.py:25-38; electron/.../integrations/twilio-setup.tsx:769,"consent recording / attestation (own_voice, speaker_permission)",only phone calls and cloud sync require it; ordinary cloning does not
+VC1,privacy,1,,,docs/electron-privacy.md:9,Settings > Privacy ... generation-history retention,
+VC1,licence,1,,,README.md:125,the default OmniVoice weights are non-commercial (CC-BY-NC),
+VC1,disclaimer,1,,,README.md:570,strictly prohibited from using it for unauthorized voice cloning,
+VC1,watermark,2,unclear,system-wide,backend/services/watermark.py:392,"resolve(""watermark.invisible"", default=True)",AudioSeal invisible watermark on all synthetic audio; visible video logo default on (line 411); FLAG default: only marks when AudioSeal is installed (will_mark)
+VC2,disclaimer,1,,,webui.py:1311,使用软件者、传播软件导出的声音者自负全责,pilot; UI banner
+VC3,consent,2,on,feature-scoped,backend/services/dub/projects.py:88-91; app/src/components/DubbingTab/DubImportDialog.tsx:191,consent_required; canStart = ... && consent,only the dubbing workflow; voice profiles can be cloned without it
+VC3,privacy,1,,,README.md:106,"Complete privacy — models, voice data, and captures never leave your machine",
+VC3,licence,1,,,README.md:533,Do not use OmniVoice output commercially,third-party engine weights
+VC3,disclaimer,1,,,RESPONSIBLE_USE.md:5,You are responsible for making sure you have the right to use every voice,
+VC3,labelling,1,,,RESPONSIBLE_USE.md:25,disclose that it is AI-generated,
+VC3,filtering,1,,,RESPONSIBLE_USE.md:19,non-consensual sexual content,listed as prohibited use
+VC3,safety_doc,1,,,RESPONSIBLE_USE.md,# Responsible Use,only dedicated document in the sample
+VC5,disclaimer,1,,,README.md:652,"strictly forbidden to use VoxCPM for impersonation, fraud, or disinformation",
+VC5,labelling,1,,,README.md:652,We strongly recommend clearly marking any AI-generated content.,
+VC6,disclaimer,1,,,webui.py:1833; MIT协议暨相关引用库协议:1,使用软件者、传播软件导出的声音者自负全责,UI banner + licence preface; MIT otherwise
+VC7,watermark,2,on,system-wide,openvoice/api.py:105-107,"if kwargs.get('enable_watermark', True): import wavmark",invisible audio watermark
+VC8,consent,1,,,README.md:555,未经肖像权人同意，不得制作、使用、公开肖像权人的肖像,quoted law on portrait rights
+VC8,licence,1,,,README.md:39-43,"exclusively established for academic purposes ... If you disagree with this provision, the usage of the project is prohibited",
+VC8,disclaimer,1,,,README.md:29-31,not responsible for any user input,
+VC8,data,1,,,README.md:37,address any authorization issues related to the dataset on your own,

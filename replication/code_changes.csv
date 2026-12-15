@@ -1,0 +1,4 @@
+id,category,old,new,reason
+LS4,licence,1,0,"Only evidence was the licence on an external model page (huggingface.co/ByteDance/LatentSync-1.6, openrail++); external evidence excluded by decision 2. Repository LICENSE is Apache-2.0 (no use restriction)."
+LS4,data,1,0,Decision 9: README.md:79 only says demo videos were filmed by contracted models; no rule on training/reference data found in the repository at a229c39.
+PA1,privacy,2,2,Decision 8: retained. readme.md:216 and assets/docs/changelog/2024-07-10.md:12 present motion templates as privacy protection; src/live_portrait_pipeline.py:143-145 creates the template by default when the driving input is a video. Note: the driving video itself is not deleted.
